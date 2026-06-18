@@ -1,10 +1,12 @@
 const express = require("express");
 const cors = require("cors");
-
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getMessaging } = require("firebase-admin/messaging");
 
-const serviceAccount = require("./firebase-service-account.json");
+// Read Firebase service account from Render environment variable
+const serviceAccount = JSON.parse(
+    Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT, "base64").toString("utf8")
+);
 
 initializeApp({
     credential: cert(serviceAccount)
@@ -27,22 +29,22 @@ app.post("/sendNotification", async (req, res) => {
 
         const message = {
             notification: {
-                title: title,
-                body: body
+                title,
+                body
             },
-            token: token
+            token
         };
 
         const response = await getMessaging().send(message);
 
         res.json({
             success: true,
-            response: response
+            response
         });
 
     } catch (error) {
 
-        console.log(error);
+        console.error(error);
 
         res.status(500).json({
             success: false,
@@ -53,7 +55,7 @@ app.post("/sendNotification", async (req, res) => {
 
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
