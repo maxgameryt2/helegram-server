@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "293195751298",
+    "project_id": "helegram-3490f",
+    "storage_bucket": "helegram-3490f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:293195751298:android:c253b0330de558bac8799b",
+        "android_client_info": {
+          "package_name": "com.example.helegram"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1q1kMXmMTeCkud73fdJSflIoEv1wxMeI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
